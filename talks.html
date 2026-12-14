@@ -11,13 +11,12 @@ main_class: talks
   <article class="talk">
     <p class="when">{{ t.when }}</p>
     <h3>{{ t.title }}</h3>
-    <p class="where">{{ t.venue }}</p>
-    {%- if t.paper or t.slides or t.video %}
+    <p class="where">{% if t.url %}<a href="{{ t.url }}">{{ t.venue }}</a>{% else %}{{ t.venue }}{% endif %}</p>
+    {%- if t.slides or t.video %}
     <p class="ln">
-      {%- assign sep = "" -%}
-      {%- if t.paper %}<a href="{{ '/research/' | relative_url }}#{{ t.paper }}">Paper</a>{% assign sep = " • " %}{% endif -%}
-      {%- if t.slides %}{{ sep }}<a href="{{ t.slides | relative_url }}">Slides</a>{% assign sep = " • " %}{% endif -%}
-      {%- if t.video %}{{ sep }}<a href="{{ t.video }}">Video</a>{% endif -%}
+      {%- if t.slides %}<a href="{{ t.slides | relative_url }}">Slides</a>{% endif -%}
+      {%- if t.slides and t.video %} • {% endif -%}
+      {%- if t.video %}<a href="{{ t.video }}">Video</a>{% endif -%}
     </p>
     {%- endif %}
   </article>

@@ -2,69 +2,66 @@
 #   when    e.g. "Fall 2026" or "12 March 2027"
 #   title   may contain simple HTML such as <i>O</i>(1)
 #   venue   where the talk was given
-#   paper   optional: the id of a paper in papers.yml, to link the talk to it
+#   url     optional: the event's web page; the venue text links to it
 #   slides  optional: link to slides (e.g. /assets/slides/lighthouse.pdf)
 #   video   optional: link to a recording
 
 - when: Winter 2027
   title: "Single-Server Secure Aggregation with <i>O</i>(1) Server-Committee Communication at Scale"
   venue: Yale Applied Cryptography Laboratory (YACL) Seminar, Yale University
-  paper: lighthouse
+  url: "https://yacl.cs.yale.edu/seminar"
 
 - when: Winter 2027
   title: "Private Sealed-bid Auctions at Scale"
   venue: Security Group Seminar, University of Warwick
-  paper: cryptobazaar
 
 - when: Fall 2026
   title: "Single-Server Secure Aggregation with <i>O</i>(1) Server-Committee Communication at Scale"
   venue: Joint Online Cryptography Seminar (ENSL/CWI/KCL/IRISA/Aalto)
-  paper: lighthouse
+  url: "https://jcs.trusted-third-party.org/d/2026-12-07"
 
 - when: Fall 2026
   title: "Private Sealed-bid Auctions at Scale"
   venue: Computer Laboratory Security Seminar, University of Cambridge
-  paper: cryptobazaar
+  url: "https://www.cl.cam.ac.uk/research/security/seminars/"
 
 - when: Fall 2026
   title: "Private Sealed-bid Auctions at Scale"
   venue: NIST Workshop on Privacy-Enhancing Cryptography (WPEC 2026)
-  paper: cryptobazaar
+  url: "https://csrc.nist.gov/presentations/2026/wpec2026-3b1"
 
 - when: Summer 2026
   title: "Lighthouse: Single-Server Secure Aggregation with <i>O</i>(1) Server-Committee Communication at Scale"
   venue: The University of Manchester
-  paper: lighthouse
 
 - when: Summer 2026
   title: "Cryptobazaar: Private Sealed-bid Auctions at Scale"
   venue: ISG Research Seminar, Royal Holloway University of London
-  paper: cryptobazaar
+  url: "https://seminars.isg.rhul.ac.uk/"
 
 - when: Spring 2026
   title: "Cryptobazaar: Private Sealed-bid Auctions at Scale"
   venue: Flashbots Reading Group
-  paper: cryptobazaar
 
 - when: Fall 2025
   title: "BlindPerm: Efficient MEV Mitigation with an Encrypted Mempool and Permutation"
   venue: OPODIS 2025
-  paper: blindperm
+  url: "https://conferences.info.uaic.ro/opodis2025/"
 
 - when: Spring 2025
   title: "Homomorphic Signature-based Witness Encryption and Applications"
   venue: CTB Workshop at Eurocrypt 2025, Madrid
-  paper: hswe
+  url: "https://www.ctb-workshop.org/"
 
 - when: Fall 2024
   title: "Timed Secret Sharing"
   venue: Asiacrypt 2024, Kolkata
-  paper: tss
+  url: "https://asiacrypt.iacr.org/2024/"
 
 - when: Summer 2024
   title: "SoK: Public Randomness"
   venue: IEEE EuroS&P 2024, Vienna
-  paper: sok-randomness
+  url: "https://eurosp2024.ieee-security.org/"
 
 - when: Spring 2024
   title: "Public Randomness via Distributed Randomness Beacons"
