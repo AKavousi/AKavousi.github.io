@@ -1,0 +1,49 @@
+# Site settings. After changing this file, the site rebuilds on the next push.
+
+title: Alireza Kavousi
+description: >-
+  Postdoctoral research associate in cryptography at the University of
+  Cambridge. Papers, talks and notes on applied cryptography and
+  distributed systems.
+url: "https://akavousi.github.io"   # change to https://www.yourdomain.com if you add a custom domain
+baseurl: ""
+lang: en
+
+author:
+  name: Alireza Kavousi
+  email: ak2829@cam.ac.uk
+
+# Profile links shown on the home page. Leave a value empty ("") to hide it.
+links:
+  scholar: "https://scholar.google.com/citations?user=fWLnEDEAAAAJ"
+  orcid: ""            # https://orcid.org/0009-0004-9581-8477
+  github: ""           # https://github.com/AKavousi
+  linkedin: "https://www.linkedin.com/in/Alireza-Kavousi"
+
+# Your photo, e.g. /assets/img/photo.jpg. Leave empty for no photo.
+photo: ""
+
+# Public CV. The "CV" menu item appears once this file exists in the repo.
+cv: /assets/cv.pdf
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+permalink: /blog/:year/:month/:title/
+
+# All three plugins are built into GitHub Pages: no setup needed.
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: blog/feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

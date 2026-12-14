@@ -1,0 +1,11 @@
+{%- comment -%} Blog appears once _posts/ has a post; CV once assets/cv.pdf exists. {%- endcomment -%}
+{% assign cv_file = site.static_files | where: "path", site.cv | first %}
+<nav>
+  <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a><span>•</span>
+  <a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>Research</a><span>•</span>
+  <a href="{{ '/talks/' | relative_url }}"{% if page.url == '/talks/' %} aria-current="page"{% endif %}>Talks</a>
+  {%- if site.posts.size > 0 %}<span>•</span>
+  <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a>{% endif %}
+  {%- if cv_file %}<span>•</span>
+  <a href="{{ site.cv | relative_url }}">CV</a>{% endif %}
+</nav>

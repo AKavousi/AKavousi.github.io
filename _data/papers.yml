@@ -1,0 +1,216 @@
+# Papers, newest first within each section.
+#
+# Fields:
+#   id            short unique name, used as the anchor: /research/#lighthouse
+#   section       peer-reviewed (shown under "Selected Publications") | preprint |
+#                 hidden (kept here, not shown on the site)
+#   title         may contain simple HTML such as <i>O</i>(1)
+#   authors       list, in the paper's order; mark equal contribution with * on the name
+#   venue         the italic line, e.g. "in IEEE S&P 2025", "poster in ACM CCS 2024", "preprint, 2026"
+#   alphabetical  true adds "authors in alphabetical order"
+#   equal         true adds "*equal contribution"
+#   award         optional, e.g. "best paper award"
+#   abstract      Markdown; separate paragraphs with a blank line
+#   links         list of {label, url}: Paper, Code, Slides, Video, ...
+
+- id: argus
+  section: peer-reviewed
+  title: "Argus: A Distributed Randomness Beacon That Never Sleeps"
+  authors: [Joseph Bonneau, Jung Hee Cheon, Kevin Choi, Alireza Kavousi, Taeseong Kim, Junho Lim]
+  venue: in FC 2027
+  alphabetical: true
+  abstract: |
+    We present the first distributed randomness beacon protocol that achieves unpredictability and simultaneously a type of liveness tolerating <i>n</i>&nbsp;−&nbsp;<i>t</i> offline parties, a property we call strong liveness. Prior schemes in the literature satisfy either unpredictability or strong liveness, but not both.
+
+    We make novel contributions in thresholdizing a trapdoor verifiable delay function (VDF), via threshold fully homomorphic encryption (FHE), such that we distribute its trapdoor to achieve a transparent setup. In particular, our protocol involves FHE in the offline phase only, which leads to a much more efficient protocol than naively applying the universal thresholdizer [Boneh et al., Crypto 2018] every round. Concretely, our implementation shows that the offline FHE computation takes roughly 45 seconds for a delay parameter of 2<sup>30</sup> and <i>n</i>&nbsp;=&nbsp;100 parties.
+
+    While events of asynchrony and node omissions typically preclude guaranteed output delivery in distributed protocols, ours ensures continuous progress by shifting the liveness requirement from quorum and network availability assumptions to a computational assumption via a sequential VDF fallback mechanism. In the process, we explicitly delineate and implement the first practical algorithm to homomorphically evaluate a circuit representing exponentiation and modular reduction in an unknown modulus, which may be of independent interest.
+
+- id: hswe
+  section: peer-reviewed
+  title: "Homomorphic Signature-based Witness Encryption and Applications"
+  authors: [Alireza Kavousi, István András Seres]
+  venue: in ACNS 2027
+  abstract: |
+    Signature-based witness encryption (SWE) schemes recently emerged as a viable alternative to instantiate timed-release cryptography in the honest majority setting. In particular, assuming threshold trust in a set of parties that release signatures at a specified time, one can “encrypt to the future” using an SWE scheme. It offers stateless decryption, where parties producing the signatures do not need to know the ciphertexts in advance to perform decryption. This statelessness makes SWE vastly superior to regular threshold encryption for decentralized blockchain applications such as sealed-bid auctions and voting. However, the lack of homomorphism in existing SWE schemes severely bottlenecks their throughput and limits their deployment.
+
+    In this work, we formally introduce Homomorphic SWE (HSWE) to resolve these limitations. We present a systematic suite of HSWE constructions designed to scale across varying message spaces without sacrificing statelessness. We first establish foundational HSWE schemes for binary messages using Cocks IBE and standard Learning With Errors (LWE). To support polynomially-sized message spaces, we construct a pairing-based scheme that features an efficient multi-pairing optimization for cross-tag aggregation. For exponentially large message spaces, we transition to a Ring-LWE construction that achieves high-throughput polynomial packing with post-quantum security. Moreover, we address the inherent privacy limitation of public stateless aggregation by proposing a framework that perfectly hides individual plaintexts and only reveals the final aggregated result. We also present an empirical performance evaluation in Rust to highlight the impact of homomorphism in practical deployments.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2025/443"}
+    - {label: Code, url: "https://github.com/AKavousi/HSWE-Implementation"}
+
+- id: lighthouse
+  section: peer-reviewed
+  title: "Lighthouse: Single-Server Secure Aggregation with <i>O</i>(1) Server-Committee Communication at Scale"
+  authors: [Sanjam Garg, Alireza Kavousi, Dimitris Kolonelos, Erkan Tairi, Zhipeng Wang]
+  venue: in USENIX Security 2026
+  alphabetical: true
+  abstract: |
+    Secure aggregation is a core primitive for privacy-preserving federated learning, enabling a server to compute aggregates of client updates without learning individual inputs. Recent protocols have explored committee-based designs to reduce client overhead and tolerate weakly connected participants. However, existing approaches still incur communication and computation costs that scale with the number of clients and/or the size of model updates. This becomes a serious bottleneck in interaction between the server and the committee, given that model updates are high-dimensional and the committee is a small set of clients.
+
+    We present Lighthouse, a new secure aggregation protocol that supports one-shot client communication and achieves constant committee computation and communication overhead with the server, independent of both the number of clients and the size of the input vector. Our protocol attains the best-known round complexity of two rounds, matching OPA (CRYPTO 2025) and TACITA (ePrint 2025) and improving upon Flamingo (IEEE S&P 2023) and Willow (CRYPTO 2025). Our core technical contribution is a novel application of recent advances in batched threshold encryption, which enables succinct server–committee interaction while preserving security and correctness. Beyond asymptotic improvements over prior works, Lighthouse yields substantial concrete efficiency gains: For an aggregation with 1024 clients, we reduce server-to-committee communication by over 100× and committee-to-server communication by over 300× compared to Flamingo and Willow. Also, we present an extension that supports dynamic client participation, a critical requirement for practical deployments at scale, while preserving the asymptotic and concrete efficiency of the static protocol for clients.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2026/346"}
+    - {label: Code, url: "https://zenodo.org/records/20409642"}
+
+- id: cryptobazaar
+  section: peer-reviewed
+  title: "Cryptobazaar: Private Sealed-bid Auctions at Scale"
+  authors: [Andrija Novakovic*, Alireza Kavousi*, Kobi Gurkan, Philipp Jovanovic]
+  venue: in NDSS 2026
+  equal: true
+  abstract: |
+    This work introduces Cryptobazaar, a scalable, private, and decentralized sealed-bid auction protocol. In particular, our protocol protects the privacy of losing bidders by preserving the confidentiality of their bids while ensuring public verifiability of the outcome and relying only on a single untrusted auctioneer for coordination. At its core, Cryptobazaar combines an efficient distributed protocol to compute the logical-OR for a list of unary-encoded bids with various novel zero-knowledge succinct arguments of knowledge that may be of independent interest. We present protocol variants that can be used for efficient first-, second-, and more generally (<i>p</i>+1)st-price as well as sequential first-price auctions. Finally, the performance evaluation of our Cryptobazaar implementation shows that it is highly practical. For example, a single auction run with 128 bidders and a price range of 1024 values terminates in less than 0.5 sec and requires each bidder to send and receive only about 32 KB of data.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2024/1410"}
+
+- id: sok-dkg
+  section: peer-reviewed
+  title: "SoK: Dlog-based Distributed Key Generation"
+  authors: [Renas Bacho, Alireza Kavousi]
+  venue: in IEEE S&P 2025
+  alphabetical: true
+  abstract: |
+    Distributed Key Generation (DKG) protocols are fundamental components of threshold cryptography, enabling key generation in a trustless manner for a range of cryptographic operations such as threshold encryption and signing. Of particular widespread use are DKG protocols for discrete-logarithm based cryptosystems. In this Systematization of Knowledge (SoK), we present a comprehensive analysis of existing DKG protocols in the discrete-logarithm setting, with the goal of identifying cryptographic techniques and design principles that facilitate the development of secure and resilient protocols. To offer a structured overview of the literature, we adopt a modular approach and classify DKG protocols based on their underlying network assumption and cryptographic tools. These two factors determine how DKG protocols manage secret sharing and reach consensus as their essential building blocks. We also highlight various insights and suggest future research directions that could drive further advancements in this area.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2025/819"}
+
+- id: blindperm
+  section: peer-reviewed
+  title: "BlindPerm: Efficient MEV Mitigation with an Encrypted Mempool and Permutation"
+  authors: [Alireza Kavousi, Duc V. Le, Philipp Jovanovic, George Danezis]
+  venue: in OPODIS 2025
+  abstract: |
+    Maximal Extractable Value (MEV) is a crucial challenge in blockchains and cryptocurrencies. A principal countermeasure is using encrypted mempools to hide the transaction payloads until they are committed in a block. However, the existing approaches based on encrypted mempools remain vulnerable to metadata leakage and may not provide sufficient mitigation against block producers due to their sole control in block preparation. In this paper, we propose techniques that utilize randomized permutation on the committed block, offering a multi-layer solution. With a focus on proof-of-stake (PoS) committee-based consensus, we then introduce BlindPerm, a framework that enhances an encrypted mempool with permutation and present various optimizations. Notably, we propose a construction where this enhancement comes at essentially no overhead by piggybacking on the encrypted mempool and without relying on any external entity such as randomness beacon. Further, we illustrate the effectiveness of our solutions by running simulations using historical Ethereum data.
+  links:
+    - {label: Paper, url: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2025.36"}
+
+- id: dske
+  section: peer-reviewed
+  title: "DSKE: Digital Signatures with Key Extraction"
+  authors: [Zhipeng Wang, Orestis Alpos, Alireza Kavousi, Harry W. H. Wong, Sze Y. Chau, Duc V. Le, Christian Cachin]
+  venue: in CT-RSA 2025
+  abstract: |
+    This work introduces DSKE, digital signatures with key extraction. In a DSKE scheme, the private key can be extracted if more than a threshold of signatures on different messages are ever created while, within the threshold, each signature continues to authenticate the signed message. We give a formal definition of DSKE, as well as two provably secure constructions, one from hash-based digital signatures and one from polynomial commitments.
+
+    We demonstrate that DSKE is useful for various applications, such as spam prevention and deniability. First, we introduce the GroupForge signature scheme, leveraging DSKE constructions to achieve deniability in digital communication. GroupForge integrates DSKE with a Merkle tree and timestamps to produce a “short-lived” signature equipped with extractable sets, ensuring deniability under a fixed public key. We illustrate that GroupForge can serve as a viable alternative to Keyforge in the non-attributable email protocol of Specter, Park, and Green (USENIX Sec ’21), thereby eliminating the need for continuous disclosure of outdated private keys. Second, we leverage the inherent extraction property of DSKE to develop a Rate-Limiting Nullifier (RLN) scheme. RLN efficiently identifies and expels spammers once they exceed a predetermined action threshold, thereby jeopardizing their private keys.
+
+    Moreover, we implement both variants of the DSKE scheme to demonstrate their performance and show it is comparable to existing signature schemes. We also implement GroupForge from the polynomial commitment-based DSKE and illustrate the practicality of our proposed method.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2022/1753"}
+
+- id: tss
+  section: peer-reviewed
+  title: "Timed Secret Sharing"
+  authors: [Alireza Kavousi, Aydin Abadi, Philipp Jovanovic]
+  venue: in IACR Asiacrypt 2024
+  abstract: |
+    This paper introduces the notion of timed secret sharing (TSS), which establishes lower and upper time bounds for secret reconstruction in a threshold secret sharing scheme. Such time bounds are particularly useful in scenarios where an early or late reconstruction of a secret matters. We propose several new constructions that offer different security properties and show how they can be instantiated efficiently using novel techniques. We highlight how our ideas can be used to break the public goods game, which is an issue inherent to threshold secret sharing-based systems, without relying on incentive mechanism. We achieve this through an upper time bound that can be implemented either via short-lived proofs, or the gradual release of additional shares, establishing a trade-off between time and fault tolerance. The latter independently provides robustness in the event of dropout by some portion of shareholders.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2023/1024"}
+
+- id: sok-randomness
+  section: peer-reviewed
+  title: "SoK: Public Randomness"
+  authors: [Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic]
+  venue: in IEEE EuroS&P 2024
+  abstract: |
+    Public randomness is a fundamental component in many cryptographic protocols and distributed systems and often plays a crucial role in ensuring their security, fairness, and transparency properties. Driven by the surge of interest in blockchain and cryptocurrency platforms and the usefulness of such a building block in those areas, designing secure protocols to generate public randomness in a distributed manner has received considerable attention in recent years. This paper presents a systematization of knowledge on the topic of public randomness with a focus on cryptographic tools providing public verifiability and key themes underlying these systems. We provide concrete insights on how state-of-the-art protocols achieve this task efficiently in an adversarial setting and present various research gaps that may be of interest for future research.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2023/1121"}
+
+- id: byzantine-discrepancy
+  section: hidden
+  title: "Byzantine Discrepancy Attacks Against Calendar, Set-Intersection, and Nations"
+  authors: [Yvo Desmedt, Alireza Kavousi, Aydin Abadi]
+  venue: poster in ACM CCS 2024
+
+- id: mpsi
+  section: peer-reviewed
+  title: "Efficient Scalable Multi-Party Private Set Intersection Using Oblivious PRF"
+  authors: [Alireza Kavousi, Javad Mohajeri, Mahmoud Salmasizadeh]
+  venue: in STM 2021 (with ESORICS 2021)
+  abstract: |
+    In this paper, we present a concretely efficient protocol for private set intersection (PSI) in the multi-party setting using oblivious pseudorandom function (OPRF). In fact, we generalize the approach used in the work of Chase and Miao (CRYPTO 2020) towards deploying a lightweight multi-point OPRF construction for two-party PSI. Our protocol only includes oblivious transfer (OT) extension and garbled Bloom filter as its main ingredients and avoids computationally expensive operations. From a communication pattern perspective, the protocol consists of two types of interactions. The first type is performed over a star-like communication graph in which one designated party interacts with all other parties via performing OTs as the sender. Besides, parties communicate through a path-like communication graph that involves sending a garbled Bloom filter from the first party to its neighboring party following the last one. This design makes our protocol to be highly scalable due to the independence of each party’s complexity from the number of participating parties and thus causes a communication and computation complexities of <i>O</i>(<i>nλk</i>), where <i>n</i> is the set size, <i>k</i> is the number of hash functions, and <i>λ</i> is the security parameter. Moreover, the asymptotic complexity of the designated party is <i>O</i>(<i>tnλ</i>) which linearly scales with the number of parties <i>t</i>. We prove security of the proposed protocol against semi-honest adversaries.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2021/484"}
+
+- id: delegated-psi
+  section: hidden
+  title: "Improved Secure Efficient Delegated Private Set Intersection"
+  authors: [Alireza Kavousi, Javad Mohajeri, Mahmoud Salmasizadeh]
+  venue: in ICEE 2020
+  abstract: |
+    Private Set Intersection (PSI) is a vital cryptographic technique used for securely computing common data of different sets. In PSI protocols, often two parties hope to find their common set elements without needing to disclose their uncommon ones. In recent years, the cloud has been playing an influential role in PSI protocols which often need huge computational tasks. In 2017, Abadi et al. introduced a scheme named EO-PSI which uses a cloud to pass on the main computations to it and does not include any public-key operations. In EO-PSI, parties need to set up secure channels beforehand; otherwise, an attacker can easily eavesdrop on communications between honest parties and find private information. This paper presents an improved EO-PSI scheme which has the edge on the previous scheme in terms of privacy and complexity. By providing possible attacks on the prior scheme, we show the necessity of using secure channels between parties. Also, our proposed protocol is secure against passive attacks without having to have any secure channels. We measure the protocol’s overhead and show that computational complexity is considerably reduced and also is fairer compared to the previous scheme.
+  links:
+    - {label: Paper, url: "https://arxiv.org/abs/2004.03976"}
+
+- id: evoting
+  section: hidden
+  title: "Analysis and Improvement of an E-voting System Based on Blockchain"
+  authors: [Mohammad Doost, Alireza Kavousi, Javad Mohajeri, Mahmoud Salmasizadeh]
+  venue: in ICEE 2020
+
+# ---------------------------------------------------------------- preprints
+
+- id: pastel
+  section: preprint
+  title: "Pastel: Single Secret Leader Election with Private Weights"
+  authors: [Jung Hee Cheon, Kevin Choi, Intak Hwang, Jaehee Kang, Alireza Kavousi, Junho Lee, Yongdong Yeo]
+  venue: preprint, 2026
+  alphabetical: true
+  abstract: |
+    A single secret leader election (SSLE) protocol allows an election of exactly one leader among <i>n</i> parties in a secrecy-preserving manner, where only the elected leader knows it has won until it publicly announces and claims leadership. Motivated by proof-of-stake blockchains where stakes are stored in an encrypted or committed form for the sake of privacy, we design and implement the first SSLE protocol with private weights. Each party’s probability of winning an election in our protocol is weighted by stake, and these weights are private. Prior schemes in the literature only allow probabilistic (i.e. expectation of one but can be zero or many leaders) elections in the same setting.
+
+    Preserving privacy also means public verification is paramount in order for a protocol to be practically reliable. In this respect, our protocol achieves security against malicious adversaries with a concrete implementation. In particular, we concretely implement the needed zero-knowledge proofs and thus do not rely on slashing (financial penalties) to achieve end-to-end malicious security, though slashing can still serve as a performance optimization. Along the way, we observe that previous SSLE protocols in a setting without private weights (either unweighted or with public weights) are either maliciously secure with implementation or post-quantum secure but not both, while our protocol achieves both.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2026/2809"}
+
+- id: posof
+  section: preprint
+  title: "Proof of Source of Funds: Efficient On-chain Provenance of Cryptoassets"
+  authors: [Alireza Kavousi, István András Seres, Zhipeng Wang]
+  venue: preprint, 2026
+  abstract: |
+    Regulatory compliance is increasingly mandatory for decentralized finance and privacy-enhancing technologies. Current approaches rely on binary inclusion/exclusion lists or retroactive graph analysis by centralized blockchain intelligence firms. This approach strips honest users of their financial privacy, leads to false positives and negatives, and forces decentralized platforms to bear the burden of on-chain transaction monitoring. In this work, we propose a paradigm shift: moving from platform-side surveillance to user-side provenance. We introduce Proof of Source of Funds (PoSoF), a novel cryptographic framework that shifts the burden to the user. Rather than the platform tracing funds, the user locally generates a zero-knowledge proof demonstrating that their deposit originates exclusively from a set of compliant sources. The platform is thus relieved of chain-analysis duties, requiring a constant-time, <i>O</i>(1) verification to enforce admission control.
+
+    We formulate a unified temporal Directed Acyclic Graph (DAG) abstraction that formalizes both UTXO and account-based ledger histories within a generalized value-flow model. Users extract a compliant sub-DAG of their transaction history and utilize Incrementally Verifiable Computation (IVC) to prove rigorous state-transition predicates that protect against various attack vectors. Crucially, PoSoF provides verifiable cryptographic provenance; it guarantees the legitimacy of the funds without leaking the intermediate transaction topology, intermediary addresses, or the specific origins utilized. We formally define the security properties of PoSoF and evaluate an Ethereum-compatible prototype. Our benchmarks demonstrate that fully private, proactive compliance is highly practical, requiring only ~1.8 s to incrementally update a user’s PoSoF per new transaction, and a constant-time ~1.5 ms (~800k gas) for final on-chain EVM verification.
+  links:
+    - {label: Paper, url: "https://arxiv.org/abs/2606.10172"}
+
+- id: decryptchain
+  section: preprint
+  title: "DecryptChain: A Permissionless Proof-of-Work Encrypted Mempool"
+  authors: [Nicolas Alhaddad, Alireza Kavousi]
+  venue: preprint, 2026
+  alphabetical: true
+  abstract: |
+    Blockchain mempool transparency fuels Maximal Extractable Value (MEV), where attackers can front-run, back-run, and reorder transactions as soon as they appear. Encrypted mempools aim to delay the release of information until block commitment, yet nearly all existing designs rely on a trusted decryption committee. This creates two structural problems. First, committee members hold decryption material by design, so a colluding threshold can reconstruct the decryption key and learn transactions before block commitment. Second, once such a committee becomes malicious, honest parties have no easy in-protocol way to recover: restoring privacy for future epochs requires an external intervention such as a hard fork that replaces the committee and rotates the long-lived cryptographic material.
+
+    In this work, we ask whether encrypted mempools can instead use proof-of-work to realize an open and recoverable decryption committee. We then introduce DecryptChain, a permissionless proof-of-work encrypted mempool in which decryption authority is not assigned to persistent identities or long-lived key shares. Instead, decryption is continuously re-contested through public computational work. Even if an adversary successfully breaches one epoch, it gains no reusable secret for future epochs; honest parties can always re-enter and recover the decryption process by contributing sufficient work. DecryptChain decouples block production from decryption, enabling it to operate as a Layer-2 timely decryption service on any underlying blockchain while preserving eventual decryption for committed on-chain encrypted transactions.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2026/1195"}
+
+- id: accumulators
+  section: preprint
+  title: "Private Delegation of (Non-)Membership Proof Updates in Cryptographic Accumulators"
+  authors: [Botond Glasz, Bence Sooki-Toth, Alireza Kavousi, István András Seres]
+  venue: preprint, 2026
+  abstract: |
+    Cryptographic accumulators are fundamental building blocks in privacy-preserving applications, including anonymous credential revocation, stateless blockchains, and registration-based encryption. As the underlying sets evolve, users must update their (non-)membership proofs to maintain their validity. For resource-constrained or intermittently connected clients, performing these updates locally is computationally expensive and requires substantial communication. Outsourcing witness updates to external servers offers a natural solution, but naively doing so may reveal the underlying accumulated elements, compromising users’ privacy.
+
+    We study privacy-preserving delegation of accumulator proof updates, enabling clients to outsource witness maintenance to untrusted proof-serving nodes while locally verifying the correctness of the resulting proofs. We develop and analyze concrete protocols for RSA and bilinear accumulators, covering both membership and non-membership witnesses under construction-specific privacy guarantees. Our protocols support publicly verifiable delegation and distinguish between trapdoorless deployments and trusted-manager settings, including a pairing-based construction that exploits the accumulator trapdoor for more efficient updates.
+
+    Our RSA membership construction requires only a constant number of client-side group operations, independent of the number of accumulated updates. For bilinear membership witnesses, we achieve constant online client work after preprocessing linear in the number of updates, which our trusted-manager variant avoids. We implement our constructions in Rust and evaluate their performance at approximately 128-bit security. Our measurements show that RSA and bilinear membership delegation require only 120.48 ms and 9.38 ms of client computation, respectively, excluding preprocessing and communication. Our results demonstrate the practicality of privately delegating accumulator witness updates and highlight the trade-offs between privacy, computation, communication, and trust assumptions.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2026/832"}
+
+- id: dart
+  section: preprint
+  title: "DART: Decentralized, Anonymous, and Regulation-friendly Tokenization"
+  authors: [Amirreza Sarencheh, Hamidreza Khoshakhlagh, Alireza Kavousi, Aggelos Kiayias]
+  venue: preprint, 2025
+  abstract: |
+    We introduce DART, a fully anonymous, account-based payment system that addresses real-world requirements, including regulatory compliance, while achieving constant transaction size. DART supports multiple asset types, allowing users to issue on-chain assets such as tokenized real-world assets. It guarantees confidentiality and anonymity by concealing asset types, amounts, balances, and the identities of both senders and receivers, while ensuring unlinkability between transactions. The design enables asset-specific auditing: issuers designate auditors for the assets they issue, with the system preserving auditor identity to achieve asset type privacy. Only the designated auditor can decrypt transactions linked to their asset, and users prove the association between the hidden asset type and hidden auditor in their transactions. DART supports non-interactive payments, allowing an online sender to submit a transaction when the receiver is offline, while supporting a receiver affirmation step that reflects compliance requirements, ensuring receivers confirm or deny incoming transfers. To our knowledge, this is the first scheme of this kind in the permissionless setting. To handle eventualities, DART incorporates a reversibility mechanism, enabling senders to reclaim funds from pending transactions if affirmation is absent. It further provides a privacy-preserving proof of balance (per asset type). Our system achieves full anonymity while supporting concurrent incoming and outgoing transfers, overcoming a limitation of many account-based anonymous systems. We also support multi-party transactions, allowing efficient payment to multiple receivers in one transfer. Finally, we present a formal model in the Universal Composition (UC) framework, a UC protocol realization, and performance evaluation demonstrating practicality.
+  links:
+    - {label: Paper, url: "https://eprint.iacr.org/2025/239"}

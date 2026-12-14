@@ -1,0 +1,26 @@
+---
+layout: default
+title: Research
+permalink: /research/
+main_class: research
+---
+<h1 class="sr">Research</h1>
+
+{% assign reviewed = site.data.papers | where: "section", "peer-reviewed" %}
+{% if reviewed.size > 0 %}
+<h2>Selected Publications</h2>
+{% if site.links.scholar != "" %}<p class="full-list">A full list is on <a href="{{ site.links.scholar }}">Google Scholar</a>.</p>{% endif %}
+<div class="papers">
+{% for p in reviewed %}{% include paper.html p=p %}
+{% endfor %}
+</div>
+{% endif %}
+
+{% assign preprints = site.data.papers | where: "section", "preprint" %}
+{% if preprints.size > 0 %}
+<h2>Preprints</h2>
+<div class="papers">
+{% for p in preprints %}{% include paper.html p=p %}
+{% endfor %}
+</div>
+{% endif %}

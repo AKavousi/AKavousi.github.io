@@ -1,0 +1,9 @@
+# News on the home page, newest first. The section is hidden when this list is empty.
+#   date  any text, e.g. "Dec 2026"
+#   text  Markdown, so links work: "[Lighthouse](/research/#lighthouse) accepted at USENIX Security 2026."
+
+- date: Oct 2026
+  text: Joined the University of Cambridge as a postdoctoral researcher, working with Martin Kleppmann.
+
+- date: Aug 2026
+  text: Completed my PhD at UCL!

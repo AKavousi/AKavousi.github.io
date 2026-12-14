@@ -1,0 +1,40 @@
+---
+layout: default
+main_class: home
+---
+<section class="intro">
+  {%- if site.photo and site.photo != "" %}
+  <img class="photo" src="{{ site.photo | relative_url }}" alt="Photo of {{ site.author.name }}">
+  {%- endif %}
+  <div class="who">
+    <h1>{{ site.author.name }}</h1>
+    <p class="role">Postdoctoral Research Associate, University of Cambridge</p>
+
+    <div class="bio">
+      <p>I am a postdoctoral researcher at the University of Cambridge, where I work with Martin Kleppmann as part of the Centre for Cryptographic Trust Infrastructure (<a href="https://ccti.ai/">CCTI</a>). I received my PhD in Computer Science from University College London, advised by George Danezis and Philipp Jovanovic, with a thesis on efficient cryptographic protocols for blockchain systems.</p>
+      <p>My research is on applied cryptography for decentralised systems. I architect and build scalable privacy-preserving protocols, such as private auctions, randomness beacons and encrypted mempools, and use cryptographic techniques together with modern proof systems to make them practical. More recently I have been working on secure aggregation for federated learning and on cryptographic foundations for trustworthy AI.</p>
+      <p>In 2027 I serve on the programme committees of USENIX Security, NDSS and ACM CCS.</p>
+    </div>
+
+    {%- assign cv_file = site.static_files | where: "path", site.cv | first %}
+    <p class="links">
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      {%- if site.links.scholar != "" %} • <a href="{{ site.links.scholar }}">Google Scholar</a>{% endif %}
+      {%- if site.links.orcid != "" %} • <a href="{{ site.links.orcid }}">ORCID</a>{% endif %}
+      {%- if site.links.github != "" %} • <a href="{{ site.links.github }}">GitHub</a>{% endif %}
+      {%- if site.links.linkedin != "" %} • <a href="{{ site.links.linkedin }}">LinkedIn</a>{% endif %}
+      {%- if cv_file %} • <a href="{{ site.cv | relative_url }}">CV</a>{% endif %}
+    </p>
+  </div>
+</section>
+
+{%- if site.data.news and site.data.news.size > 0 %}
+<section class="news">
+  <h2>News</h2>
+  <ul>
+    {%- for n in site.data.news %}
+    <li><span class="date">{{ n.date }}</span><span class="text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

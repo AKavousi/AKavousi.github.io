@@ -1,0 +1,25 @@
+---
+layout: default
+title: Talks
+permalink: /talks/
+main_class: talks
+---
+<h1 class="sr">Talks</h1>
+<h2>Selected Talks</h2>
+<div class="talks-list">
+{% for t in site.data.talks %}
+  <article class="talk">
+    <p class="when">{{ t.when }}</p>
+    <h3>{{ t.title }}</h3>
+    <p class="where">{{ t.venue }}</p>
+    {%- if t.paper or t.slides or t.video %}
+    <p class="ln">
+      {%- assign sep = "" -%}
+      {%- if t.paper %}<a href="{{ '/research/' | relative_url }}#{{ t.paper }}">Paper</a>{% assign sep = " • " %}{% endif -%}
+      {%- if t.slides %}{{ sep }}<a href="{{ t.slides | relative_url }}">Slides</a>{% assign sep = " • " %}{% endif -%}
+      {%- if t.video %}{{ sep }}<a href="{{ t.video }}">Video</a>{% endif -%}
+    </p>
+    {%- endif %}
+  </article>
+{% endfor %}
+</div>
