@@ -13,7 +13,7 @@
 
 - when: Winter 2027
   title: "Private Sealed-bid Auctions at Scale"
-  #venue: Security Group Seminar, University of Warwick
+  venue: Security Group Seminar, University of Warwick
 
 - when: Fall 2026
   title: "Single-Server Secure Aggregation with <i>O</i>(1) Server-Committee Communication at Scale"
