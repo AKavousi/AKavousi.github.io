@@ -10,7 +10,7 @@ main_class: research
 {% if reviewed.size > 0 %}
 <h2>Selected Publications</h2>
 {% if site.links.scholar != "" %}<p class="full-list">A full list is on <a href="{{ site.links.scholar }}">Google Scholar</a>.</p>{% endif %}
-<div class="papers">
+<div class="papers" data-masonry="30">
 {% for p in reviewed %}{% include paper.html p=p %}
 {% endfor %}
 </div>
@@ -19,7 +19,7 @@ main_class: research
 {% assign preprints = site.data.papers | where: "section", "preprint" %}
 {% if preprints.size > 0 %}
 <h2>Preprints</h2>
-<div class="papers">
+<div class="papers" data-masonry="30">
 {% for p in preprints %}{% include paper.html p=p %}
 {% endfor %}
 </div>
