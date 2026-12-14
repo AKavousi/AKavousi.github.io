@@ -20,8 +20,8 @@ links:
   github: ""           # https://github.com/AKavousi
   linkedin: "https://www.linkedin.com/in/Alireza-Kavousi"
 
-# Your photo, e.g. /assets/img/photo.jpg. Leave empty for no photo.
-photo: ""
+# Your photo on the home page: upload a file with this name and it appears by itself.
+photo: /assets/photo.jpg
 
 # Public CV. The "CV" menu item appears once this file exists in the repo.
 cv: /assets/cv.pdf

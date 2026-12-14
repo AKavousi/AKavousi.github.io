@@ -3,7 +3,8 @@ layout: default
 main_class: home
 ---
 <section class="intro">
-  {%- if site.photo and site.photo != "" %}
+  {%- assign photo_file = site.static_files | where: "path", site.photo | first %}
+  {%- if photo_file %}
   <img class="photo" src="{{ site.photo | relative_url }}" alt="Photo of {{ site.author.name }}">
   {%- endif %}
   <div class="who">

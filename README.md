@@ -56,7 +56,7 @@ The site rebuilds in a minute or two.
 | News | `_data/news.yml` |
 | Bio | `index.html` |
 | Email and profile links | `_config.yml` |
-| Photo | add `assets/img/photo.jpg`, then set `photo: /assets/img/photo.jpg` in `_config.yml` |
+| Photo | upload `photo.jpg` into the `assets` folder; it appears on the home page by itself |
 | CV | add `assets/cv.pdf`; the CV menu item appears by itself |
 | Blog post | add `_posts/2027-01-15-some-title.md` (format in `_drafts/example-post.md`); the Blog menu item appears with the first post |
 
