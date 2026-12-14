@@ -5,7 +5,7 @@ main_class: home
 <section class="intro">
   {%- assign photo_file = site.static_files | where: "path", site.photo | first %}
   {%- if photo_file %}
-  <img class="photo" src="{{ site.photo | relative_url }}" alt="Photo of {{ site.author.name }}">
+  <img class="photo" src="{{ site.photo | relative_url }}?v={{ site.time | date: '%s' }}" alt="Photo of {{ site.author.name }}">
   {%- endif %}
   <div class="who">
     <h1>{{ site.author.name }}</h1>
