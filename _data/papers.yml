@@ -52,6 +52,7 @@
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2026/346"}
     - {label: Code, url: "https://zenodo.org/records/20409642"}
+    - {label: DBLP, url: "https://dblp.org/rec/conf/uss/GargKKTW26.html"}
 
 - id: cryptobazaar
   section: peer-reviewed
@@ -63,6 +64,7 @@
     This work introduces Cryptobazaar, a scalable, private, and decentralized sealed-bid auction protocol. In particular, our protocol protects the privacy of losing bidders by preserving the confidentiality of their bids while ensuring public verifiability of the outcome and relying only on a single untrusted auctioneer for coordination. At its core, Cryptobazaar combines an efficient distributed protocol to compute the logical-OR for a list of unary-encoded bids with various novel zero-knowledge succinct arguments of knowledge that may be of independent interest. We present protocol variants that can be used for efficient first-, second-, and more generally (<i>p</i>+1)st-price as well as sequential first-price auctions. Finally, the performance evaluation of our Cryptobazaar implementation shows that it is highly practical. For example, a single auction run with 128 bidders and a price range of 1024 values terminates in less than 0.5 sec and requires each bidder to send and receive only about 32 KB of data.
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2024/1410"}
+    - {label: DBLP, url: "https://dblp.org/rec/conf/ndss/NovakovicKGJ26.html"}
 
 - id: sok-dkg
   section: peer-reviewed
@@ -98,6 +100,7 @@
     Moreover, we implement both variants of the DSKE scheme to demonstrate their performance and show it is comparable to existing signature schemes. We also implement GroupForge from the polynomial commitment-based DSKE and illustrate the practicality of our proposed method.
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2022/1753"}
+    - {label: DBLP, url: "https://dblp.org/rec/conf/ctrsa/WangAKWCLC25.html"}
 
 - id: tss
   section: peer-reviewed
@@ -108,6 +111,7 @@
     This paper introduces the notion of timed secret sharing (TSS), which establishes lower and upper time bounds for secret reconstruction in a threshold secret sharing scheme. Such time bounds are particularly useful in scenarios where an early or late reconstruction of a secret matters. We propose several new constructions that offer different security properties and show how they can be instantiated efficiently using novel techniques. We highlight how our ideas can be used to break the public goods game, which is an issue inherent to threshold secret sharing-based systems, without relying on incentive mechanism. We achieve this through an upper time bound that can be implemented either via short-lived proofs, or the gradual release of additional shares, establishing a trade-off between time and fault tolerance. The latter independently provides robustness in the event of dropout by some portion of shareholders.
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2023/1024"}
+    - {label: DBLP, url: "https://dblp.org/rec/conf/asiacrypt/KavousiAJ24.html"}
 
 - id: sok-randomness
   section: peer-reviewed
@@ -134,6 +138,7 @@
     In this paper, we present a concretely efficient protocol for private set intersection (PSI) in the multi-party setting using oblivious pseudorandom function (OPRF). In fact, we generalize the approach used in the work of Chase and Miao (CRYPTO 2020) towards deploying a lightweight multi-point OPRF construction for two-party PSI. Our protocol only includes oblivious transfer (OT) extension and garbled Bloom filter as its main ingredients and avoids computationally expensive operations. From a communication pattern perspective, the protocol consists of two types of interactions. The first type is performed over a star-like communication graph in which one designated party interacts with all other parties via performing OTs as the sender. Besides, parties communicate through a path-like communication graph that involves sending a garbled Bloom filter from the first party to its neighboring party following the last one. This design makes our protocol to be highly scalable due to the independence of each party’s complexity from the number of participating parties and thus causes a communication and computation complexities of <i>O</i>(<i>nλk</i>), where <i>n</i> is the set size, <i>k</i> is the number of hash functions, and <i>λ</i> is the security parameter. Moreover, the asymptotic complexity of the designated party is <i>O</i>(<i>tnλ</i>) which linearly scales with the number of parties <i>t</i>. We prove security of the proposed protocol against semi-honest adversaries.
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2021/484"}
+    - {label: DBLP, url: "https://dblp.org/rec/conf/stm/KavousiMS21.html"}
 
 - id: delegated-psi
   section: hidden
