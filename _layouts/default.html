@@ -21,7 +21,7 @@
 {{ content }}
 </main>
 <footer>
-<span>© {{ site.time | date: '%Y' }} {{ site.author.name }} • Design inspired by <a href="https://jackdoerner.net/">Jack Doerner’s website</a></span>
+<span>© {{ site.time | date: '%Y' }} {{ site.author.name }}{% if page.url == '/research/' %} • Design inspired by <a href="https://jackdoerner.net/">Jack Doerner’s website</a>{% endif %}</span>
 </footer>
 </body>
 </html>
