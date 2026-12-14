@@ -1,10 +1,10 @@
 # Site settings. After changing this file, the site rebuilds on the next push.
 
 title: Alireza Kavousi
+tagline: Postdoctoral researcher, University of Cambridge   # shown in the home page's browser tab
 description: >-
-  Postdoctoral research associate in cryptography at the University of
-  Cambridge. Papers, talks and notes on applied cryptography and
-  distributed systems.
+  Postdoctoral researcher in cryptography at the University of Cambridge.
+  Papers and talks on applied cryptography and distributed systems.
 url: "https://akavousi.github.io"   # change to https://www.yourdomain.com if you add a custom domain
 baseurl: ""
 lang: en
