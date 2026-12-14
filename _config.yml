@@ -15,7 +15,7 @@ author:
 
 # Profile links shown on the home page. Leave a value empty ("") to hide it.
 links:
-  scholar: "https://scholar.google.com/citations?user=fWLnEDEAAAAJ"
+  scholar: "https://scholar.google.com/citations?user=fWLnEDEAAAAJ&hl=en&view_op=list_works&sortby=pubdate"   # newest first
   orcid: ""            # https://orcid.org/0009-0004-9581-8477
   github: ""           # https://github.com/AKavousi
   linkedin: "https://www.linkedin.com/in/Alireza-Kavousi"
