@@ -38,6 +38,7 @@
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2025/443"}
     - {label: Code, url: "https://github.com/AKavousi/HSWE-Implementation"}
+    - {label: DBLP, url: "https://dblp.org/rec/journals/iacr/KavousiS25.html"}
 
 - id: lighthouse
   section: peer-reviewed
@@ -76,6 +77,7 @@
     Distributed Key Generation (DKG) protocols are fundamental components of threshold cryptography, enabling key generation in a trustless manner for a range of cryptographic operations such as threshold encryption and signing. Of particular widespread use are DKG protocols for discrete-logarithm based cryptosystems. In this Systematization of Knowledge (SoK), we present a comprehensive analysis of existing DKG protocols in the discrete-logarithm setting, with the goal of identifying cryptographic techniques and design principles that facilitate the development of secure and resilient protocols. To offer a structured overview of the literature, we adopt a modular approach and classify DKG protocols based on their underlying network assumption and cryptographic tools. These two factors determine how DKG protocols manage secret sharing and reach consensus as their essential building blocks. We also highlight various insights and suggest future research directions that could drive further advancements in this area.
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2025/819"}
+    - {label: DBLP, url: "https://dblp.org/rec/journals/iacr/BachoK25.html"}
 
 - id: blindperm
   section: peer-reviewed
@@ -86,6 +88,7 @@
     Maximal Extractable Value (MEV) is a crucial challenge in blockchains and cryptocurrencies. A principal countermeasure is using encrypted mempools to hide the transaction payloads until they are committed in a block. However, the existing approaches based on encrypted mempools remain vulnerable to metadata leakage and may not provide sufficient mitigation against block producers due to their sole control in block preparation. In this paper, we propose techniques that utilize randomized permutation on the committed block, offering a multi-layer solution. With a focus on proof-of-stake (PoS) committee-based consensus, we then introduce BlindPerm, a framework that enhances an encrypted mempool with permutation and present various optimizations. Notably, we propose a construction where this enhancement comes at essentially no overhead by piggybacking on the encrypted mempool and without relying on any external entity such as randomness beacon. Further, we illustrate the effectiveness of our solutions by running simulations using historical Ethereum data.
   links:
     - {label: Paper, url: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2025.36"}
+    - {label: DBLP, url: "https://dblp.org/rec/conf/opodis/Kavousi0JD25.html"}
 
 - id: dske
   section: peer-reviewed
@@ -122,6 +125,7 @@
     Public randomness is a fundamental component in many cryptographic protocols and distributed systems and often plays a crucial role in ensuring their security, fairness, and transparency properties. Driven by the surge of interest in blockchain and cryptocurrency platforms and the usefulness of such a building block in those areas, designing secure protocols to generate public randomness in a distributed manner has received considerable attention in recent years. This paper presents a systematization of knowledge on the topic of public randomness with a focus on cryptographic tools providing public verifiability and key themes underlying these systems. We provide concrete insights on how state-of-the-art protocols achieve this task efficiently in an adversarial setting and present various research gaps that may be of interest for future research.
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2023/1121"}
+    - {label: DBLP, url: "https://dblp.org/rec/conf/eurosp/KavousiWJ24.html"}
 
 - id: byzantine-discrepancy
   section: hidden
@@ -182,6 +186,7 @@
     We formulate a unified temporal Directed Acyclic Graph (DAG) abstraction that formalizes both UTXO and account-based ledger histories within a generalized value-flow model. Users extract a compliant sub-DAG of their transaction history and utilize Incrementally Verifiable Computation (IVC) to prove rigorous state-transition predicates that protect against various attack vectors. Crucially, PoSoF provides verifiable cryptographic provenance; it guarantees the legitimacy of the funds without leaking the intermediate transaction topology, intermediary addresses, or the specific origins utilized. We formally define the security properties of PoSoF and evaluate an Ethereum-compatible prototype. Our benchmarks demonstrate that fully private, proactive compliance is highly practical, requiring only ~1.8 s to incrementally update a user’s PoSoF per new transaction, and a constant-time ~1.5 ms (~800k gas) for final on-chain EVM verification.
   links:
     - {label: Paper, url: "https://arxiv.org/abs/2606.10172"}
+    - {label: DBLP, url: "https://dblp.org/rec/journals/corr/abs-2606-10172.html"}
 
 - id: decryptchain
   section: preprint
@@ -195,6 +200,7 @@
     In this work, we ask whether encrypted mempools can instead use proof-of-work to realize an open and recoverable decryption committee. We then introduce DecryptChain, a permissionless proof-of-work encrypted mempool in which decryption authority is not assigned to persistent identities or long-lived key shares. Instead, decryption is continuously re-contested through public computational work. Even if an adversary successfully breaches one epoch, it gains no reusable secret for future epochs; honest parties can always re-enter and recover the decryption process by contributing sufficient work. DecryptChain decouples block production from decryption, enabling it to operate as a Layer-2 timely decryption service on any underlying blockchain while preserving eventual decryption for committed on-chain encrypted transactions.
   links:
     - {label: Paper, url: "https://eprint.iacr.org/2026/1195"}
+    - {label: DBLP, url: "https://dblp.org/rec/journals/iacr/AlhaddadK26.html"}
 
 - id: accumulators
   section: preprint
