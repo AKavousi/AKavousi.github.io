@@ -3,7 +3,7 @@
 #   title   may contain simple HTML such as <i>O</i>(1)
 #   venue   where the talk was given
 #   url     optional: the event's web page; the venue text links to it
-#   slides  optional: link to slides (e.g. /assets/slides/lighthouse.pdf)
+#   slides  optional: link to slides (a web address, or a file in the repo such as /assets/slides/lighthouse.pdf)
 #   video   optional: link to a recording
 
 - when: Winter 2027
@@ -29,6 +29,7 @@
   title: "Private Sealed-bid Auctions at Scale"
   venue: NIST Workshop on Privacy-Enhancing Cryptography (WPEC 2026)
   url: "https://csrc.nist.gov/presentations/2026/wpec2026-3b1"
+  slides: "https://csrc.nist.gov/csrc/media/presentations/2026/wpec2026-3b1/images-media/wpec2026-3b1-slides-private-auctions--a-kavousi.pdf"
 
 - when: Summer 2026
   title: "Lighthouse: Single-Server Secure Aggregation with <i>O</i>(1) Server-Committee Communication at Scale"
