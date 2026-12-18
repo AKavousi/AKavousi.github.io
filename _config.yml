@@ -47,3 +47,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+
+# Search engine ownership verification (rendered by jekyll-seo-tag)
+webmaster_verifications:
+  google: uz7LuDZfbml5eifyi_Y7bHjXY3jf3bH7nbsT9ciBodM
